@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Book Bean -->
+    <bean id="book" class="com.ved.SpringCore.Book">
+        <constructor-arg value="101"/>
+        <constructor-arg value="Spring Framework"/>
+        <constructor-arg value="Mr. Sam"/>
+        <constructor-arg value="650.5"/>
+    </bean>
+
+    <!-- Library Bean -->
+    <bean id="library" class="com.ved.SpringCore.Library">
+        <constructor-arg value="C-DAC Central Library"/>
+        <constructor-arg value="Bangalore"/>
+        <constructor-arg ref="book"/>
+    </bean>
+
+    <!-- Controller Bean -->
+    <bean id="controller" class="com.ved.SpringCore.Controller">
+        <constructor-arg ref="library"/>
+    </bean>
+
+</beans>
