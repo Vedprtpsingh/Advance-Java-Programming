@@ -1,40 +1,41 @@
 package com.ved.model;
 
 public class Student {
-    private String rn;
-    private String sname;
-    private String course;
 
-    public Student() {
-    }
+	private int id;
+	private String name;
+	private String course;
 
-    public Student(String rn, String sname, String course) {
-        this.rn = rn;
-        this.sname = sname;
-        this.course = course;
-    }
+	public Student() {
+	}
 
-    public String getRn() {
-        return rn;
-    }
+	public Student(int id, String name, String course) {
+		this.id = id;
+		this.name = name;
+		this.course = course;
+	}
 
-    public void setRn(String rn) {
-        this.rn = rn;
-    }
+	public int getId() {
+		return id;
+	}
 
-    public String getSname() {
-        return sname;
-    }
+	public void setId(int id) {
+		this.id = id;
+	}
 
-    public void setSname(String sname) {
-        this.sname = sname;
-    }
+	public String getName() {
+		return name;
+	}
 
-    public String getCourse() {
-        return course;
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    public void setCourse(String course) {
-        this.course = course;
-    }
+	public String getCourse() {
+		return course;
+	}
+
+	public void setCourse(String course) {
+		this.course = course;
+	}
 }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Book</title>
+</head>
+<body>
+
+    <!-- 1. Fixed the action to match Controller's GetMapping -->
+    <!-- 2. Changed method to "get" so parameters append properly to the URL -->
+    <form action="/searchBook" method="get">
+        <!-- 3. Changed name to "bookID" to match your @RequestParam -->
+        Enter The Book ID: <input type="number" name="bookID" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <br><br>
+    
+    <a href="/addBook">
+        <button>Add Book</button>
+    </a>
+    <br><br>
+    <a href="/viewBook">
+        <button>View Books</button>
+    </a>
+    <br><br>
+
+    <!-- 4. Result Display Section -->
+    <!-- This block only shows up AFTER the user hits search -->
+    <div th:if="${searched}">
+        <h3>Search Result:</h3>
+        
+        <!-- Case A: Book found in Database -->
+        <table border="1" th:if="${searchedBook != null}">
+            <thead>
+                <tr>
+                    <th>Book ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td th:text="${searchedBook.bookID}">ID</td>
+                    <td th:text="${searchedBook.tittle}">Title</td>
+                    <td th:text="${searchedBook.author}">Author</td>
+                    <td th:text="${searchedBook.category}">Category</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Case B: Book ID does not exist -->
+        <p th:if="${searchedBook == null}" style="color: red;">
+            No book found with that ID.
+        </p>
+    </div>
+
+</body>
+</html>

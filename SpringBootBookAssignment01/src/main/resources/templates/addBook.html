@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<h2>Add a New Book</h2>
+
+	<!-- th:action points to your @PostMapping("/addBook") -->
+	<!-- th:object maps the fields to your Book entity -->
+	<form th:action="@{/addBook}" th:object="${book}" method="post">
+
+		<div>
+			<label for="bookID">Book ID:</label> <input type="number"
+				th:field="*{bookID}" required />
+		</div>
+
+		<div>
+			<label for="tittle">Title:</label> <input type="text"
+				th:field="*{tittle}" required />
+		</div>
+
+		<div>
+			<label for="author">Author:</label> <input type="text"
+				th:field="*{author}" required />
+		</div>
+
+		<div>
+			<label for="category">Category:</label> <input type="text"
+				th:field="*{category}" required />
+		</div>
+
+		<button type="submit">Save Book</button>
+	</form>
+	<br>
+	<br>
+	<a href="/viewBook">
+		<button>View Books</button>
+	</a>
+	<br>
+	<br>
+
+	<a href="/searchBook">
+
+		<button>Search Book</button>
+	</a>
+
+
+
+
+</body>
+</html>

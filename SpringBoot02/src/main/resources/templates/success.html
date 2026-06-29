@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Success</title>
+</head>
+<body>
+
+	<h2>Student Registered Successfully</h2>
+
+	ID :
+	<span th:text="${student.id}"></span>
+
+	<br>
+	<br> Name :
+	<span th:text="${student.name}"></span>
+
+	<br>
+	<br> Course :
+	<span th:text="${student.course}"></span>
+
+	<br>
+	<br>
+
+	<a href="/students">View All Students</a>
+
+</body>
+</html>
