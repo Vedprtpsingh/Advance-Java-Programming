@@ -1,0 +1,14 @@
+<h1>Movies</h1>
+<a href='/book'>Book Ticket</a>
+<a href='/booked'>View Bookings</a>
+
+<table border='1'>
+<tr><th>ID</th><th>Name</th><th>Theatre</th><th>Time</th><th>Price</th></tr>
+<tr th:each='m:${movies}'>
+<td th:text='${m.movieId}'></td>
+<td th:text='${m.movieName}'></td>
+<td th:text='${m.theatreName}'></td>
+<td th:text='${m.showTime}'></td>
+<td th:text='${m.ticketPrice}'></td>
+</tr>
+</table>

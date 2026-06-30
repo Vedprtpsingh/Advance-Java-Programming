@@ -1,0 +1,14 @@
+<h2>Booked Tickets</h2>
+<table border='1'>
+<tr><th>ID</th><th>Name</th><th>Mobile</th><th>MovieId</th><th>Tickets</th><th>Total</th><th>Action</th></tr>
+
+<tr th:each='b:${bookings}'>
+<td th:text='${b.bookingId}'></td>
+<td th:text='${b.customerName}'></td>
+<td th:text='${b.mobileNumber}'></td>
+<td th:text='${b.movieId}'></td>
+<td th:text='${b.noOfTickets}'></td>
+<td th:text='${b.totalAmount}'></td>
+<td><a th:href='@{/cancel/{id}(id=${b.bookingId})}'>Cancel</a></td>
+</tr>
+</table>

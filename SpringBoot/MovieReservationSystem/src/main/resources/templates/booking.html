@@ -1,0 +1,14 @@
+<h2>Book Ticket</h2>
+<form action='/saveBooking' method='post'>
+Booking ID:<input name='bookingId'><br>
+Name:<input name='customerName'><br>
+Mobile:<input name='mobileNumber'><br>
+
+Movie:
+<select name='movieId'>
+<option th:each='m:${movies}' th:value='${m.movieId}' th:text='${m.movieName}'></option>
+</select><br>
+
+Tickets:<input name='noOfTickets'><br>
+<button>Book</button>
+</form>
